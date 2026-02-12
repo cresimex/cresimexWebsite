@@ -1,0 +1,217 @@
+---
+// En producción, estos datos vendrían de archivos markdown o CMS
+const projects = [
+  {
+    id: 1,
+    title: 'E-commerce Boutique de Moda',
+    category: 'E-commerce',
+    description: 'Tienda online completa con pasarela de pagos, gestión de inventario y panel de administración.',
+    image: '/projects/project-1.jpg', // Agrega tus imágenes aquí
+    tags: ['React', 'Node.js', 'Stripe', 'PostgreSQL'],
+    link: '#',
+    color: 'from-pink-500 to-rose-500'
+  },
+  {
+    id: 2,
+    title: 'Dashboard Empresa de Logística',
+    category: 'Aplicación Web',
+    description: 'Sistema de gestión en tiempo real para tracking de envíos y análisis de datos.',
+    image: '/projects/project-2.jpg',
+    tags: ['Django', 'Python', 'Charts.js', 'WebSockets'],
+    link: '#',
+    color: 'from-blue-500 to-cyan-500'
+  },
+  {
+    id: 3,
+    title: 'Landing Page Restaurant Gourmet',
+    category: 'Landing Page',
+    description: 'Página elegante con reservaciones online y menú interactivo.',
+    image: '/projects/project-3.jpg',
+    tags: ['Astro', 'Tailwind', 'Animations'],
+    link: '#',
+    color: 'from-orange-500 to-amber-500'
+  },
+  {
+    id: 4,
+    title: 'Identidad Corporativa Tech Startup',
+    category: 'Branding',
+    description: 'Logo, paleta de colores, tipografía y guía de marca completa.',
+    image: '/projects/project-4.jpg',
+    tags: ['Branding', 'Logo Design', 'Style Guide'],
+    link: '#',
+    color: 'from-purple-500 to-indigo-500'
+  },
+  {
+    id: 5,
+    title: 'App de Gestión de Clientes',
+    category: 'Desktop App',
+    description: 'Aplicación local para CRM con sincronización cloud.',
+    image: '/projects/project-5.jpg',
+    tags: ['Python', 'Tkinter', 'SQLite'],
+    link: '#',
+    color: 'from-green-500 to-emerald-500'
+  },
+  {
+    id: 6,
+    title: 'Portal Web Educativo',
+    category: 'Sitio Web',
+    description: 'Plataforma educativa con cursos, videos y sistema de certificados.',
+    image: '/projects/project-6.jpg',
+    tags: ['Next.js', 'TypeScript', 'Prisma'],
+    link: '#',
+    color: 'from-violet-500 to-purple-500'
+  }
+];
+
+const categories = ['Todos', ...new Set(projects.map(p => p.category))];
+---
+
+<section id="portafolio" class="section-padding bg-dark-900/30">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="mb-6">
+        Proyectos que he <span class="gradient-text">creado</span>
+      </h2>
+      <p class="text-xl text-dark-300">
+        Una muestra del trabajo que he realizado para empresas y emprendedores
+      </p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      {categories.map((category) => (
+        <button
+          class="portfolio-filter px-6 py-2 glass-effect rounded-xl text-dark-200 hover:text-white 
+                 hover:bg-white/10 transition-all duration-300 text-sm font-medium"
+          data-category={category}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="projects-grid">
+      {projects.map((project, index) => (
+        <div 
+          class="project-card group"
+          data-category={project.category}
+          style={`animation-delay: ${index * 0.1}s`}
+        >
+          <div class="card h-full flex flex-col overflow-hidden">
+            <!-- Image -->
+            <div class="relative aspect-video overflow-hidden rounded-xl mb-4 bg-dark-800">
+              <!-- Placeholder gradient mientras no tengas imágenes -->
+              <div class={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-20`}></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              
+              <!-- Overlay on hover -->
+              <div class="absolute inset-0 bg-gradient-to-br from-primary-900/90 to-accent-900/90 
+                          opacity-0 group-hover:opacity-100 transition-opacity duration-300 
+                          flex items-center justify-center">
+                <a href={project.link} class="btn-primary">
+                  Ver proyecto
+                </a>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 flex flex-col">
+              <div class={`inline-block text-xs font-semibold px-3 py-1 rounded-full bg-gradient-to-r ${project.color} text-white mb-3 self-start`}>
+                {project.category}
+              </div>
+              
+              <h3 class="text-xl font-bold mb-2 text-white group-hover:text-primary-400 transition-colors">
+                {project.title}
+              </h3>
+              
+              <p class="text-dark-300 text-sm mb-4 flex-1">
+                {project.description}
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class="text-xs px-3 py-1 bg-white/5 text-dark-300 rounded-lg font-mono">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-16">
+      <p class="text-dark-300 mb-6">
+        ¿Quieres ver tu proyecto aquí?
+      </p>
+      <a href="#contacto" class="btn-primary">
+        Trabajemos juntos
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Portfolio filter functionality
+  const filterButtons = document.querySelectorAll('.portfolio-filter');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-category');
+
+      // Update active button
+      filterButtons.forEach(btn => {
+        btn.classList.remove('bg-primary-500', 'text-white');
+        btn.classList.add('text-dark-200');
+      });
+      button.classList.add('bg-primary-500', 'text-white');
+      button.classList.remove('text-dark-200');
+
+      // Filter projects
+      projectCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        const htmlCard = card as HTMLElement;
+        
+        if (category === 'Todos' || cardCategory === category) {
+          htmlCard.style.display = 'block';
+          htmlCard.style.animation = 'fadeInUp 0.6s ease-out';
+        } else {
+          htmlCard.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Set initial active button
+  if (filterButtons.length > 0) {
+    filterButtons[0].classList.add('bg-primary-500', 'text-white');
+  }
+</script>
+
+<style>
+  .project-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

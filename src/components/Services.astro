@@ -1,0 +1,135 @@
+---
+const services = [
+  {
+    title: 'Desarrollo Web',
+    description: 'Páginas web modernas, rápidas y responsive. Desde landing pages hasta aplicaciones web complejas con las últimas tecnologías.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+    </svg>`,
+    features: ['Frontend moderno', 'Backend robusto', 'SEO optimizado', 'Performance 95+'],
+    gradient: 'from-blue-500 to-cyan-500'
+  },
+  {
+    title: 'Aplicaciones Locales',
+    description: 'Sistemas de escritorio personalizados para automatizar y optimizar procesos internos de tu empresa.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+    </svg>`,
+    features: ['Desktop apps', 'Automatización', 'Integración DB', 'Multi-plataforma'],
+    gradient: 'from-purple-500 to-pink-500'
+  },
+  {
+    title: 'Identidad de Marca',
+    description: 'Diseño de logos profesionales y creación completa de la identidad visual de tu marca para destacar en el mercado.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+    </svg>`,
+    features: ['Logos personalizados', 'Brand guidelines', 'Paletas de color', 'Tipografía'],
+    gradient: 'from-orange-500 to-red-500'
+  },
+  {
+    title: 'Soluciones Custom',
+    description: 'Si tienes un proyecto específico en mente, lo hacemos realidad. Desarrollo 100% personalizado según tus necesidades.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+    </svg>`,
+    features: ['A tu medida', 'Flexible', 'Escalable', 'Soporte continuo'],
+    gradient: 'from-green-500 to-emerald-500'
+  }
+];
+---
+
+<section id="servicios" class="section-padding bg-dark-900/30">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="mb-6">
+        <span class="gradient-text">Servicios</span> que ofrezco
+      </h2>
+      <p class="text-xl text-dark-300">
+        Soluciones completas de desarrollo web y diseño, totalmente personalizadas 
+        para llevar tu negocio al siguiente nivel
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+      {services.map((service, index) => (
+        <div 
+          class="card group hover:shadow-2xl relative overflow-hidden"
+          style={`animation-delay: ${index * 0.1}s`}
+        >
+          <!-- Gradient overlay on hover -->
+          <div class={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}></div>
+          
+          <div class="relative z-10">
+            <!-- Icon -->
+            <div class={`w-16 h-16 bg-gradient-to-br ${service.gradient} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+              <div class="text-white" set:html={service.icon} />
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="text-2xl font-bold mb-4 text-white">
+              {service.title}
+            </h3>
+            <p class="text-dark-300 mb-6">
+              {service.description}
+            </p>
+
+            <!-- Features List -->
+            <div class="grid grid-cols-2 gap-3">
+              {service.features.map((feature) => (
+                <div class="flex items-center space-x-2 text-sm">
+                  <svg class={`w-4 h-4 flex-shrink-0 bg-gradient-to-br ${service.gradient} bg-clip-text text-transparent`} fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span class="text-dark-200">{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <a href="#contacto" class={`inline-flex items-center text-sm font-semibold bg-gradient-to-r ${service.gradient} bg-clip-text text-transparent group-hover:translate-x-2 transition-transform duration-300`}>
+                Solicitar cotización
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="mt-20 text-center">
+      <p class="text-dark-400 text-sm uppercase tracking-wider mb-8">Tecnologías que domino</p>
+      <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+        {['React', 'Astro', 'Django', 'TypeScript', 'Tailwind', 'Python', 'PostgreSQL', 'Git'].map((tech) => (
+          <div class="glass-effect px-6 py-3 rounded-xl hover:bg-white/10 transition-all duration-300 hover:scale-110">
+            <span class="text-dark-200 font-mono text-sm">{tech}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

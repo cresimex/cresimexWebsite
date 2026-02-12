@@ -1,0 +1,88 @@
+---
+---
+
+<section id="hero" class="min-h-screen flex items-center justify-center section-padding pt-32">
+  <div class="container-custom">
+    <div class="text-center max-w-5xl mx-auto">
+      <!-- Badge -->
+      <div class="inline-flex items-center space-x-2 glass-effect px-4 py-2 rounded-full mb-8 animate-fade-in">
+        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+        <span class="text-sm text-dark-200">Disponible para nuevos proyectos</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="mb-6 animate-fade-in-up">
+        <span class="block text-dark-100">Desarrollo web que</span>
+        <span class="block gradient-text animate-gradient">convierte visitantes</span>
+        <span class="block text-dark-100">en clientes</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-xl md:text-2xl text-dark-300 mb-12 max-w-3xl mx-auto animate-fade-in-up text-balance" style="animation-delay: 0.2s;">
+        Creo páginas web personalizadas, aplicaciones locales y diseño identidad de marca 
+        para empresas y emprendedores que quieren destacar en el mundo digital.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up" style="animation-delay: 0.4s;">
+        <a href="#portafolio" class="btn-primary group">
+          Ver mi trabajo
+          <svg class="inline-block w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+        <a href="#paquetes" class="btn-secondary group">
+          Ver paquetes
+          <svg class="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 animate-fade-in-up" style="animation-delay: 0.6s;">
+        <div class="card">
+          <div class="text-4xl font-bold gradient-text mb-2">10+</div>
+          <div class="text-dark-400 text-sm">Proyectos Completados</div>
+        </div>
+        <div class="card">
+          <div class="text-4xl font-bold gradient-text mb-2">100%</div>
+          <div class="text-dark-400 text-sm">Satisfacción</div>
+        </div>
+        <div class="card">
+          <div class="text-4xl font-bold gradient-text mb-2">24/7</div>
+          <div class="text-dark-400 text-sm">Soporte</div>
+        </div>
+        <div class="card">
+          <div class="text-4xl font-bold gradient-text mb-2">3-15</div>
+          <div class="text-dark-400 text-sm">Días Entrega</div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="mt-20 animate-bounce">
+        <a href="#servicios" class="inline-block text-dark-400 hover:text-primary-500 transition-colors">
+          <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+          <span class="block text-sm mt-2">Desliza para explorar</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-bounce {
+    animation: float 3s ease-in-out infinite;
+  }
+</style>

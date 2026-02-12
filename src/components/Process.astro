@@ -1,0 +1,187 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Consulta Inicial',
+    description: 'Nos reunimos (virtual o presencial) para entender tu visión, objetivos y necesidades específicas.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+    </svg>`,
+    duration: '30-60 min'
+  },
+  {
+    number: '02',
+    title: 'Propuesta & Cotización',
+    description: 'Te envío una propuesta detallada con alcance del proyecto, timeline y cotización transparente.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+    </svg>`,
+    duration: '1-2 días'
+  },
+  {
+    number: '03',
+    title: 'Diseño & Prototipo',
+    description: 'Creo mockups y prototipos para que visualices cómo se verá tu proyecto antes de programar.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+    </svg>`,
+    duration: '3-5 días'
+  },
+  {
+    number: '04',
+    title: 'Desarrollo',
+    description: 'Programo tu proyecto usando las mejores prácticas y tecnologías modernas. Actualizaciones constantes.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+    </svg>`,
+    duration: '1-3 semanas'
+  },
+  {
+    number: '05',
+    title: 'Pruebas & Ajustes',
+    description: 'Testing exhaustivo en diferentes dispositivos y navegadores. Revisiones hasta tu satisfacción total.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>`,
+    duration: '2-3 días'
+  },
+  {
+    number: '06',
+    title: 'Lanzamiento',
+    description: 'Despliegue a producción, configuración de dominio y SSL. Tu proyecto en vivo y funcionando.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+    </svg>`,
+    duration: '1 día'
+  }
+];
+---
+
+<section id="proceso" class="section-padding">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="mb-6">
+        Cómo <span class="gradient-text">trabajamos</span> juntos
+      </h2>
+      <p class="text-xl text-dark-300">
+        Un proceso claro y transparente desde el primer contacto hasta el lanzamiento
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="max-w-4xl mx-auto">
+      <div class="relative">
+        <!-- Vertical line (desktop) -->
+        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary-500 via-accent-500 to-primary-500"></div>
+
+        <!-- Steps -->
+        <div class="space-y-12 md:space-y-16">
+          {steps.map((step, index) => (
+            <div 
+              class={`relative flex flex-col md:flex-row items-center gap-6 md:gap-12 ${
+                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+              }`}
+              style={`animation-delay: ${index * 0.2}s`}
+            >
+              <!-- Number badge (center on desktop) -->
+              <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 z-10 w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/50">
+                {step.number}
+              </div>
+
+              <!-- Content card -->
+              <div class={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                <div class="card process-card">
+                  <!-- Mobile number -->
+                  <div class="md:hidden w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center mb-4">
+                    <span class="text-white font-bold">{step.number}</span>
+                  </div>
+
+                  <!-- Icon -->
+                  <div class={`inline-flex p-3 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-xl mb-4 ${index % 2 === 0 ? 'md:ml-auto' : ''}`}>
+                    <div class="text-primary-400" set:html={step.icon} />
+                  </div>
+
+                  <h3 class="text-2xl font-bold mb-2 text-white">
+                    {step.title}
+                  </h3>
+                  
+                  <p class="text-dark-300 mb-3">
+                    {step.description}
+                  </p>
+
+                  <div class="inline-flex items-center space-x-2 text-sm text-primary-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>{step.duration}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spacer for alignment -->
+              <div class="hidden md:block w-5/12"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional info cards -->
+    <div class="grid md:grid-cols-3 gap-6 mt-20">
+      <div class="card text-center">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2 text-white">Comunicación constante</h3>
+        <p class="text-dark-400 text-sm">
+          Te mantengo actualizado en cada etapa del proyecto
+        </p>
+      </div>
+
+      <div class="card text-center">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2 text-white">Revisiones ilimitadas</h3>
+        <p class="text-dark-400 text-sm">
+          Ajustes sin límite hasta lograr tu visión perfecta
+        </p>
+      </div>
+
+      <div class="card text-center">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2 text-white">Soporte post-lanzamiento</h3>
+        <p class="text-dark-400 text-sm">
+          30 días de soporte incluido después del lanzamiento
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-card {
+    animation: fadeInScale 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
