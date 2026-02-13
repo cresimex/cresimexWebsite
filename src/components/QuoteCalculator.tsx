@@ -9,18 +9,18 @@ interface QuoteOptions {
 }
 
 const projectTypes = [
-  { id: 'landing', name: 'Landing Page', basePrice: 5000, icon: '📄' },
-  { id: 'website', name: 'Sitio Web Completo', basePrice: 15000, icon: '🌐' },
-  { id: 'ecommerce', name: 'E-commerce', basePrice: 30000, icon: '🛒' },
-  { id: 'app', name: 'Aplicación Web', basePrice: 40000, icon: '⚡' },
+  { id: 'landing', name: 'Landing Page', basePrice: 2000, icon: '📄' },
+  { id: 'website', name: 'Sitio Web Completo', basePrice: 5000, icon: '🌐' },
+  { id: 'ecommerce', name: 'E-commerce', basePrice: 15000, icon: '🛒' },
+  { id: 'app', name: 'Aplicación Web', basePrice: 19000, icon: '⚡' },
   { id: 'custom', name: 'Proyecto Personalizado', basePrice: 0, icon: '✨' },
 ];
 
 const features = [
   { id: 'responsive', name: 'Diseño Responsive', price: 0 },
   { id: 'seo', name: 'SEO Optimizado', price: 3000 },
-  { id: 'cms', name: 'Sistema de Administración', price: 8000 },
-  { id: 'auth', name: 'Sistema de Login/Registro', price: 6000 },
+  { id: 'cms', name: 'Sistema de Administración', price: 3000 },
+  { id: 'auth', name: 'Sistema de Login/Registro', price: 2500 },
   { id: 'payment', name: 'Pasarela de Pagos', price: 10000 },
   { id: 'analytics', name: 'Analytics & Dashboard', price: 5000 },
   { id: 'multilang', name: 'Multi-idioma', price: 4000 },
@@ -385,7 +385,7 @@ export default function QuoteCalculator() {
             ) : (
               <div className="mb-8">
                 <p className="text-dark-300 mb-4">
-                  Has seleccionado un proyecto personalizado. Te contactaré para discutir 
+                  Has seleccionado un proyecto personalizado. Contáctanos para discutir 
                   los detalles y darte una cotización precisa.
                 </p>
               </div>
